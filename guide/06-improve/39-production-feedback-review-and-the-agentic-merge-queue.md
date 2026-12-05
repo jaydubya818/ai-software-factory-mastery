@@ -678,6 +678,34 @@ loop must stop on scope growth, semantic conflict, new risk, invalidated
 approval, critical review disagreement, or an exhausted retry budget. Every
 stop produces a packet.
 
+### Who owns the PR tomorrow?
+
+A workstream opens a pull request on Monday and its agent session ends.
+On Tuesday, a maintainer asks whether the fix should also change the public API.
+Who sees that question? When the workstream opens the PR, have it record the
+repository, PR number, named human owner, and permitted follow-up actions in
+a place the next run can read. The owner stays accountable after the session ends.
+
+One hosted job checks the open PRs on that list. It can retry a failed CI job
+within the repository’s retry budget. For the API question, it sends the owner
+the maintainer’s comment and a link to the affected change, then waits for a
+decision. It records the review event ID and the resulting action together so
+a repeated delivery can find the existing follow-up. Once a PR is closed or
+merged, the job retires its entry. The designated reviewer retains merge authority.
+
+**Acceptance test.** Open a disposable PR, register its owner, and turn off the
+laptop that opened it. From a second device, submit the design question and
+deliver the same review event twice, with the same event ID. After the next
+scheduled run, check the hosted run log and the owner’s inbox. The test passes
+when the job ran while the laptop was off, the owner received exactly one
+follow-up linking to the comment, and the PR is still open at its original
+commit. Close the PR and confirm the following run skips it.
+
+In Factory, a workstream can create a recurring automation and receive its
+results. A cloud computer can run it while the
+laptop is off. A remote-controlled computer must be powered on and online.
+[Factory Workstream Automations](https://docs.factory.com/workstreams/automations)
+
 ### Slicing large changes
 
 The pipeline above assumes reviewable pull requests. Prototyping produces the
