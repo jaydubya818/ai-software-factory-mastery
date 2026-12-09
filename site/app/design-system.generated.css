@@ -73,6 +73,7 @@
 .header-github { min-height: var(--control-height); display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius-control); font-family: var(--sans); font-size: 13px; font-weight: 600; }
 .header-github:hover { background: var(--green); border-color: var(--green); color: white; }
 .header-search { min-height: var(--control-height); display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; }
+.header-search:hover { background: var(--sage); border-color: var(--green); color: var(--green); }
 .header-search kbd { padding: 1px 5px; border: 1px solid var(--line); border-radius: 3px; font-family: var(--mono); font-size: 10px; }
 .global-mobile { display: none; position: relative; justify-self: end; }
 .global-mobile > button { min-height: var(--control-height); min-width: 60px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: transparent; color: var(--ink); cursor: pointer; font: inherit; font-size: 13px; }

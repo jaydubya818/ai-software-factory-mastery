@@ -24,6 +24,7 @@ import {
 } from "../../lib/paths";
 import { ChapterTOC } from "./ChapterTOC";
 import { DocumentNav } from "./DocumentNav";
+import { GlossaryFilter } from "./GlossaryFilter";
 import { LegacyAnchorRedirect } from "./LegacyAnchorRedirect";
 import { Markdown } from "./Markdown";
 import { MissionControlStatusNotice } from "./MissionControlStatusNotice";
@@ -131,6 +132,7 @@ export function GuideDocument({
           </header>
           {isMissionControlStatusDocument(document.slug, document.contentType) && <MissionControlStatusNotice />}
           <ChapterTOC variant="mobile" headings={headings.map((heading) => ({ id: heading.id, text: heading.text, depth: heading.depth }))} />
+          {document.slug === "appendix/glossary" && <GlossaryFilter />}
           <div className="markdown-body"><Markdown content={document.content} sourcePath={document.sourcePath} glossary={document.slug === "appendix/glossary"} infographicAssets={"infographicAssets" in document ? (document.infographicAssets as Record<string, string>) : {}} /></div>
           <a className="chapter-top" href="#main-content">Back to chapter start ↑</a>
           <nav className="document-pagination" aria-label="Previous and next">

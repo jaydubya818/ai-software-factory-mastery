@@ -445,3 +445,26 @@ test("landing and TOC expose the eight clickable stages", async () => {
   }
   assert.match(home, /8 stages/);
 });
+
+test("glossary exposes the 12 core term quick-jump anchors and interactive filter", async () => {
+  const html = await htmlFor("/guide/glossary");
+  assert.match(html, /class="glossary-filter"/);
+  assert.match(html, /Start with 12 core terms/);
+  for (const anchor of [
+    "term-factory-version",
+    "term-workorder",
+    "term-attempt",
+    "term-candidate",
+    "term-harness",
+    "term-evidence",
+    "term-human-authority",
+    "term-outcome",
+    "term-quality-contract",
+    "term-verification-subject",
+    "term-control-plane",
+    "term-execution-profile",
+  ]) {
+    assert.match(html, new RegExp(`href="#${anchor}"`), `quick-jump links to #${anchor}`);
+    assert.match(html, new RegExp(`id="${anchor}"`), `rendered glossary defines target #${anchor}`);
+  }
+});
