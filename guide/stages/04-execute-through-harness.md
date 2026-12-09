@@ -86,3 +86,4 @@ harness-native MCP; the broader subsystem remains partial.
 - [Chapter 15 — Coding harnesses and agent protocols](../03-build/15-coding-harnesses-and-agent-protocols.md)
 - [Chapter 20 — Context engineering](../03-build/20-context-engineering.md)
 - [Execution boundaries and canonical terminology](../appendix/execution-boundaries-and-terminology.md)
+- **Practice this stage:** [Trigger a scope violation in the Factory Simulator](https://fdlc.ai/simulator) or run `node lab.mjs scope` in the [Reference Lab](https://fdlc.ai/lab)

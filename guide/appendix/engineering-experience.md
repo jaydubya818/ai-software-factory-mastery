@@ -45,10 +45,10 @@ All browser identities, qualification records and results are synthetic teaching
 
 ## Path B — build with your own stack
 
-**Allow 30–60 minutes**, estimated for a developer with Node 22.13+. This is a learning estimate, not measured onboarding performance. No npm install, account, API key, model or external service is needed. [Download the standalone Reference Lab ZIP](https://fdlc.ai/downloads/fdlc-reference-lab-v1.1.0.zip) and extract it into a new folder. It includes code, contracts, protected tests and a README. No repository access is required. Inspect the [file and SHA-256 manifest](https://fdlc.ai/reference-factory/source/manifest.json) before running it.
+**Allow 30–60 minutes**, estimated for a developer with Node 22.13+. This is a learning estimate, not measured onboarding performance. No npm install, account, API key, model or external service is needed. Open the [Reference Lab](https://fdlc.ai/lab), download the current standalone ZIP, verify its SHA-256 against the [file and SHA-256 manifest](https://fdlc.ai/reference-factory/source/manifest.json), and extract it into a new folder. It includes code, contracts, protected tests and a README. No repository access is required.
 
 ```sh
-cd fdlc-reference-lab-v1.1.0
+cd fdlc-reference-lab-v1.1.1
 node lab.mjs all
 node lab.mjs failed
 node lab.mjs recovery

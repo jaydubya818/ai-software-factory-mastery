@@ -14,6 +14,7 @@
     "links": "node --experimental-strip-types scripts/check-links.mjs",
     "microfrontends:sync": "node --experimental-strip-types scripts/sync-microfrontends-snapshot.mjs",
     "microfrontends:check": "node --experimental-strip-types scripts/sync-microfrontends-snapshot.mjs --check",
+    "nav:check": "node scripts/sync-global-navigation.mjs --check",
     "microfrontends:port": "VC_MICROFRONTENDS_CONFIG_FILE_NAME=config/microfrontends.generated.json microfrontends port",
     "microfrontends:proxy": "VC_MICROFRONTENDS_CONFIG_FILE_NAME=config/microfrontends.generated.json microfrontends proxy --local-apps fdlc ai-software-factory-mastery",
     "predev": "npm run content:generate",

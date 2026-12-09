@@ -86,3 +86,4 @@ The separately frozen, ID-bearing Mission Spec and its full deterministic assura
 - [Chapter 5 — Authoritative records](../02-design/05-authoritative-records.md)
 - [Chapter 6 — Intent and specification engineering](../02-design/06-intent-and-specification-engineering.md)
 - [Chapter 7 — Governance, policy, and risk-proportional approval](../02-design/07-governance-policy-and-risk-proportional-approval.md)
+- **Practice this stage:** [Define your first bounded factory line](https://fdlc.ai/start) (browser only)

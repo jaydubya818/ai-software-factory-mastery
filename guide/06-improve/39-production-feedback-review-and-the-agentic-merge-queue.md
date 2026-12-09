@@ -957,3 +957,13 @@ precision, human attention, merge latency, and change-failure outcomes.
   cost, error detection). [Read Warp’s /merge-risk skill](https://github.com/warpdotdev/common-skills/blob/8792394ff1b655e0af451b8fabb68ef0cfcbd208/.agents/skills/merge-risk/SKILL.md).
 - @warpdotdev, [@warpdotdev](https://x.com/warpdotdev/status/2113438310916145493)
   (Oct 23, 2026): screenshot verification as a prerequisite for review.
+
+## Operational drill: laptop-off durability, duplicate events, and stale heads
+
+> **Proposed service drill** (applies to hosted services claiming durable PR ownership; the browser Simulator and local Reference Lab make no durability claim).
+
+Before letting a factory claim durable ownership of a pull request across hours or nights, rehearse three faults:
+
+1. **Laptop-off handoff:** Submit a WorkOrder and immediately close the initiating developer laptop. A remote worker must acquire a time-bounded lease with a fencing token from durable state rather than relying on an in-memory local session.
+2. **Duplicate webhook delivery:** Deliver the exact same provider event (`pull_request.synchronize` for the same repo, PR number, and head SHA) twice. A unique idempotency key must link both deliveries to one WorkOrder and return `200 OK` without spawning a second concurrent sandbox or duplicate review comment.
+3. **Mid-flight head change & worker crash:** Kill the worker after an external write and before acknowledgement, then push a new commit moving the PR head from `B` to `C`. Recovery must reconcile the existing external action, reject `B`'s prior evidence as stale for `C`, and require fresh independent verification on `C` before any approval remains valid.

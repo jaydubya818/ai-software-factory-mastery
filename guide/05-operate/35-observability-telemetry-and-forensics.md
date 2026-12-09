@@ -312,6 +312,19 @@ Not yet implemented or demonstrated: an end-to-end OpenTelemetry architecture wi
 - A mature factory never returns just "done". The completion record answers, from records rather than from the model: what changed → why → by whom or what → using which context, tools, and models (including the routing trace) → what was verified → what evidence supports acceptance, and it is accountable to the execution trajectory beneath it.
 - Findings are structured evidence with severity, confidence, affected code, recommended action, evidence, and producer; an incident is not an incident until it has a named owner.
 
+## Operational drill: reading a failed decision trace
+
+> **Illustrative operator exercise** (synthetic trace; neither the browser Simulator nor local Reference Lab claims production telemetry).
+
+Suppose synthetic event `E7` triggers WorkOrder `WO-1`:
+
+1. `ATT-P-1` (Candidate `A`) fails protected check `AC-1` (`EV-1 FAIL` retained; no secret values logged).
+2. `ATT-P-2` (Candidate `B`) passes independent verification (`EV-2 PASS`, bound to digest `B`).
+3. Before release approval, a push moves the branch head to Candidate `C`.
+4. The release gate denies progression (`stale-evidence`), logs both digests (`B` vs. `C`), and demands a fresh independent verification attempt on `C`.
+
+**Operator checklist:** confirm every record links by WorkOrder/Attempt/Candidate digest, verify redacted logs contain zero credentials or customer payloads, preserve `EV-1` alongside `EV-2`, and pause admission if audit logging becomes unavailable.
+
 ## Go deeper
 
 - [Chapter 13, Control plane, orchestrator, and execution plane](../03-build/13-control-plane-orchestrator-and-execution-plane.md) for the two planes being instrumented.

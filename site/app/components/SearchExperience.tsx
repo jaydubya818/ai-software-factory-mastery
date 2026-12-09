@@ -3,16 +3,17 @@
 import { GUIDE_ROUTES, guideDocumentPath, guideNavigationHref } from "../../lib/paths";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { loadSearchIndex, searchDocuments, type SearchDocument, type SearchHit } from "../../lib/search-client";
+import { loadSearchIndex, searchDocuments, suggestSpelling, type SearchDocument, type SearchHit } from "../../lib/search-client";
 import { matchingWords, searchTerms } from "../../lib/text";
 
 const starters: { title: string; description: string; href: string; meta: string }[] = [
+  { title: "Build and run your first FDLC software factory", description: "Step through the browser demo and local Reference Lab for one bounded API repair.", href: guideDocumentPath("appendix/engineering-experience"), meta: "Practical Lab" },
   { title: "The factory in one view", description: "The whole system on one page — five systems, five verbs, the one line.", href: guideDocumentPath("01-understand/02-the-factory-in-one-view"), meta: "Chapter 2" },
-  { title: "Execute through Harness", description: "The model reasons; the harness controls. Where bounded execution lives.", href: guideDocumentPath("stages/04-execute-through-harness"), meta: "Stage 4" },
-  { title: "Quality and evidence architecture", description: "Generation is cheap; evidence creates trust.", href: guideDocumentPath("04-prove/27-quality-and-evidence-architecture"), meta: "Chapter 27" },
+  { title: "Governance, policy, and risk-proportional approval", description: "Who can approve a release, policy envelopes, and revoking authority.", href: guideDocumentPath("02-design/07-governance-policy-and-risk-proportional-approval"), meta: "Chapter 7" },
+  { title: "Quality and evidence architecture", description: "Generation is cheap; independent evidence creates trust.", href: guideDocumentPath("04-prove/27-quality-and-evidence-architecture"), meta: "Chapter 27" },
   { title: "Canonical glossary", description: "Every term, defined by the responsibility it owns.", href: GUIDE_ROUTES.glossary, meta: "Appendix A" },
-  { title: "Principles to have cold", description: "The book in fifty lines.", href: guideDocumentPath("appendix/principles"), meta: "Appendix F" },
 ];
+const recoverySuggestions = ["control plane", "evaluation", "harness", "multi-repository"] as const;
 
 function labelFor(document: SearchDocument) {
   if (document.chapter) return `Chapter ${document.chapter}`;
@@ -48,6 +49,7 @@ export function SearchExperience() {
   }, []);
 
   const results: SearchHit[] = useMemo(() => (index && deferredQuery.trim() ? searchDocuments(index, deferredQuery) : []), [index, deferredQuery]);
+  const spellingSuggestion = useMemo(() => (index && deferredQuery.trim() && results.length === 0 ? suggestSpelling(index, deferredQuery) : null), [index, deferredQuery, results.length]);
 
   const terms = useMemo(() => searchTerms(deferredQuery), [deferredQuery]);
   function highlighted(value: string) {
@@ -119,7 +121,16 @@ export function SearchExperience() {
       {!showingStarters && query === deferredQuery && index && results.length === 0 && (
           <div className="empty-state">
             <h2>No matching section</h2>
-            <p>Try a canonical term such as “control plane,” “evaluation,” “harness,” or “multi-repository.”</p>
+            {spellingSuggestion && (
+              <p>Did you mean <button type="button" className="button button-secondary" onClick={() => { setQuery(spellingSuggestion); setActive(0); inputRef.current?.focus(); }}>{spellingSuggestion}</button>?</p>
+            )}
+            <p>Try a canonical term:</p>
+            <div className="hero-actions">
+              {recoverySuggestions.map((term) => (
+                <button key={term} type="button" className="button button-secondary" onClick={() => { setQuery(term); setActive(0); inputRef.current?.focus(); }}>{term}</button>
+              ))}
+              <a className="button button-primary" href={guideNavigationHref(guideDocumentPath("appendix/engineering-experience"))}>Build and run your first factory →</a>
+            </div>
           </div>
         )}
     </div>

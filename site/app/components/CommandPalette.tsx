@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { loadSearchIndex, searchDocuments, type SearchDocument } from "../../lib/search-client";
+import { loadSearchIndex, searchDocuments, suggestSpelling, type SearchDocument } from "../../lib/search-client";
 import { normalizeSearchText, searchTerms, stableAnchorId } from "../../lib/text";
 import { GUIDE_ROUTES, guideDocumentPath, guideNavigationHref } from "../../lib/paths";
 
@@ -70,6 +70,7 @@ export function CommandPalette() {
   }, [index, query]);
   const orderedResults = useMemo(() => groupOrder.flatMap((group) => results.filter((item) => item.group === group)), [results]);
   const groupedResults = useMemo(() => groupOrder.map((group) => ({ group, entries: orderedResults.map((item, position) => ({ item, position })).filter(({ item }) => item.group === group) })).filter(({ entries }) => entries.length), [orderedResults]);
+  const spellingSuggestion = useMemo(() => (query.trim() && index && orderedResults.length === 0 ? suggestSpelling(index, query) : null), [index, orderedResults.length, query]);
 
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
@@ -118,7 +119,7 @@ export function CommandPalette() {
           {groupedResults.map(({ group, entries }) => <section aria-labelledby={`command-group-${stableAnchorId(group)}`} className="command-result-group" key={group} role="group"><h2 id={`command-group-${stableAnchorId(group)}`}>{group}</h2>{entries.map(({ item, position }) => <button aria-selected={position === active} className={position === active ? "is-active" : undefined} id={`command-${item.id}`} key={item.id} onClick={() => choose(position)} onMouseEnter={() => setActive(position)} role="option" type="button"><span><strong>{item.label}</strong><small>{item.meta}</small></span><b aria-hidden="true">↗</b></button>)}</section>)}
           {query.trim() && !index && !failed && <div className="command-empty" role="status"><strong>Loading the Guide index…</strong><span>Your query will run as soon as the index is ready.</span></div>}
           {query.trim() && failed && <div className="command-empty" role="status"><strong>Search is temporarily unavailable</strong><span>Use the table of contents while the index is unavailable.</span></div>}
-          {query.trim() && index && orderedResults.length === 0 && <div className="command-empty"><strong>No matching result</strong><span>Try a canonical term, subsection, or chapter title.</span></div>}
+          {query.trim() && index && orderedResults.length === 0 && <div className="command-empty"><strong>No matching result</strong>{spellingSuggestion ? <button type="button" className="button button-secondary" onClick={() => { setQuery(spellingSuggestion); setActive(0); inputRef.current?.focus(); }}>Try “{spellingSuggestion}”</button> : <span>Try a canonical term, subsection, or chapter title.</span>}</div>}
         </div>
       </section>
     </div>}

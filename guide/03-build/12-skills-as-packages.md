@@ -9,6 +9,8 @@ infographics: [skill-anatomy, skill-maturity-lifecycle, skill-verifier-chain, wo
 
 # 12. Skills as packages
 
+> **Try this concept:** Inspect the pinned 109-skill collection and bounded 5-phase local runner on [Factory Skills](https://fdlc.ai/factory-skills). Use your browser Back button to return here.
+
 A skill is useful only when it is more than copied prompt text. This chapter treats skills as versioned packages with owners, manifests, examples, evaluation, compatibility, promotion, and retirement—and pairs every consequential skill with the verifier that proves its behavior.
 
 ## The problem

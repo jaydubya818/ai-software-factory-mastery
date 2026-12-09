@@ -88,3 +88,4 @@ Traceability exists through linked assertions, criteria, WorkOrders, and verific
 - [Chapter 6 — Intent and specification engineering](../02-design/06-intent-and-specification-engineering.md)
 - [Chapter 23 — Agent and loop engineering](../03-build/23-agent-and-loop-engineering.md)
 - [Chapter 31 — Quality contracts, proof packages, and certificates](../04-prove/31-quality-contracts-proof-packages-and-certificates.md)
+- **Practice this stage:** [Inspect WorkOrders and boundaries in Define a factory line](https://fdlc.ai/start#template=api-repair)

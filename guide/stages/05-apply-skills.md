@@ -80,3 +80,4 @@ Exact skill-version binding in every execution manifest and a complete draft-to-
 - [Chapter 18 — Agent architecture, tools, and MCP](../03-build/18-agent-architecture.md)
 - [Chapter 23 — Agent and loop engineering](../03-build/23-agent-and-loop-engineering.md)
 - [Chapter 40 — Governed learning and compounding engineering](../06-improve/40-governed-learning.md)
+- **Practice this stage:** [Explore pinned skills and the 5-phase runner on Factory Skills](https://fdlc.ai/factory-skills)
