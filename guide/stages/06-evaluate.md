@@ -85,3 +85,4 @@ The full evaluation service is **partial**. An older path uses mock assurance ad
 - [Chapter 28 — Testing strategy](../04-prove/28-testing-strategy-for-agentic-change.md)
 - [Chapter 29 — Evaluation engineering](../04-prove/29-evaluation-engineering.md)
 - [Chapter 31 — Quality contracts and proof packages](../04-prove/31-quality-contracts-proof-packages-and-certificates.md)
+- **Practice this stage:** [Test stale evidence and self-verification blocks in the Simulator](https://fdlc.ai/simulator) or [Reference Lab](https://fdlc.ai/lab)

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "../../components/GuideLink";
 import { guidePageMetadata } from "../../../lib/metadata";
-import { GUIDE_ROUTES } from "../../../lib/paths";
+import { fdlcUrl, GUIDE_ROUTES } from "../../../lib/paths";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { VisualAtlas } from "../../components/VisualAtlas";
@@ -33,7 +33,29 @@ export default function VisualsPage() {
           <ul><li><Link href="/guide/03-build/19-data-knowledge-and-semantic-engineering#organizational-knowledge-as-production-infrastructure">Knowledge validation and the payment example</Link></li><li><Link href="/guide/04-prove/27-quality-and-evidence-architecture#protected-criteria-and-release-authority">Independent verification and release authority</Link></li><li><Link href="/guide/02-design/07-governance-policy-and-risk-proportional-approval#autonomous-operating-domains">Operating domains and human decision rights</Link></li><li><Link href="/guide/06-improve/40-governed-learning#production-failure-to-qualified-factory-improvement">Production feedback and governed improvement</Link></li></ul></div>
         </section>
 
-        <section className="guide-orientation" aria-labelledby="practice-atlas-title"><div><span className="section-kicker">From concept to evidence</span><h2 id="practice-atlas-title">Apply the diagrams to one bounded API repair.</h2><p>The existing Simulator and Reference Lab connect the architecture to a WorkOrder, producer and verifier Attempts, preserved failure evidence and an explicit authority decision. No new lifecycle or required technology stack.</p><Link className="button button-secondary" href="/guide/appendix/engineering-experience">Open the tutorial, source and qualification map</Link></div></section>
+        <section className="guide-orientation" id="api-repair-trace" aria-labelledby="practice-atlas-title">
+          <div>
+            <span className="section-kicker">00 · First end-to-end trace (GET /sum)</span>
+            <h2 id="practice-atlas-title">Follow one bounded API repair before reading the maps.</h2>
+            <p>See how intent, bounded scope, retained failure evidence, independent verification, and human approval connect on one concrete defect (<code>GET /sum?a=2&amp;b=3</code> returning <code>-1</code> instead of <code>5</code>).</p>
+            <ol>
+              <li><strong>Intent &amp; WorkOrder (WO-1)</strong> — Owner freezes AC-1..AC-3 and limits writes to <code>src/add.js</code> only; protected tests stay read-only.</li>
+              <li><strong>Attempt 1 (ATT-P-1 → Candidate A)</strong> — Producer submits a broken change; independent verifier records <code>EV-1 FAIL</code> and retains it permanently.</li>
+              <li><strong>Attempt 2 (ATT-P-2 → Candidate B)</strong> — Producer repairs <code>src/add.js</code>; independent verifier runs protected tests on exact digest <code>B</code> and emits <code>EV-2 PASS</code>.</li>
+              <li><strong>Release boundary (WAIT)</strong> — Passing checks prove technical conformance, never production authority. An accountable human approves or declines <code>B</code>.</li>
+              <li><strong>Stale-proof guard (B → C)</strong> — Any edit after verification creates candidate <code>C</code>; <code>EV-2</code> stays bound to <code>B</code> and cannot authorize <code>C</code>.</li>
+            </ol>
+            <details>
+              <summary>Read diagram transcript</summary>
+              <p>Execution complete (Candidate A fails AC-1, retained as EV-1) → Correction produces Candidate B → Independent Verifier certifies exact digest B (EV-2 PASS) → Human Approver decides on B (WAIT until signed) → If code changes to C, EV-2 is rejected as stale and C requires fresh verification.</p>
+            </details>
+            <div className="hero-actions">
+              <a className="button button-primary" href={fdlcUrl("/simulator")}>Try this trace in the Simulator</a>
+              <a className="button button-secondary" href={fdlcUrl("/lab")}>Run the local Reference Lab</a>
+              <Link className="button button-secondary" href="/guide/appendix/engineering-experience">Open the full tutorial &amp; qualification map</Link>
+            </div>
+          </div>
+        </section>
 
         <VisualAtlas />
         <section className="guide-orientation" aria-labelledby="enterprise-atlas-title">

@@ -86,3 +86,4 @@ The return path from recommendation to a new Mission is **partial**. Production 
 - [Chapter 35 — Observability, telemetry, and forensics](../05-operate/35-observability-telemetry-and-forensics.md)
 - [Chapter 39 — Production feedback and automated review](../06-improve/39-production-feedback-review-and-the-agentic-merge-queue.md)
 - [Chapter 40 — Governed learning and compounding engineering](../06-improve/40-governed-learning.md)
+- **Practice this stage:** [Inspect scorers, replay benchmarks, and rollout discipline on Factory Engineering](https://fdlc.ai/factory-engineering)

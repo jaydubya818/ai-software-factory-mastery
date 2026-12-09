@@ -86,3 +86,4 @@ The proven golden path ends at a review-ready pull request. PR #61 demonstrates 
 - [Chapter 32 — CI/CD, progressive delivery, and production verification](../04-prove/32-cicd-progressive-delivery-and-production-verification.md)
 - [Chapter 37 — Control surfaces, event contracts, and storage](../05-operate/37-control-surfaces-event-contracts-and-storage.md)
 - [Chapter 39 — Production feedback and automated review](../06-improve/39-production-feedback-review-and-the-agentic-merge-queue.md)
+- **Practice this stage:** [Run the Human approval required (`WAIT`) gate in the Factory Simulator](https://fdlc.ai/simulator)

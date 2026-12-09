@@ -9,6 +9,8 @@ infographics: [tech-stack-five-layers, maturity-model, skills-loops-factory-ladd
 
 # 38. Enterprise adoption and the infrastructure landscape
 
+> **Try this concept:** Benchmark where your team sits today across all eleven dimensions with the browser-only [Maturity assessment](https://fdlc.ai/maturity), or review the proposed multi-factory model on [FDLC Enterprise](https://fdlc.ai/enterprise).
+
 The previous four chapters described how to run a factory. This one describes how an organization comes to be allowed to run one. It has three parts that usually get discussed separately and should not be: a **maturity model** that measures observable capability instead of ambition, an **adoption path** that expands autonomy one proven corridor at a time, and the **infrastructure landscape** of vendors, open-source projects, deployment topologies, and enterprise controls in which every one of those decisions is made. After reading it you should be able to rate a factory by dimension, defend the rating to a board, choose which layers to buy and which to build, and answer the security questionnaire before anyone sends it.
 
 ## The problem

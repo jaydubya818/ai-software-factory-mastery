@@ -78,3 +78,4 @@ Exact skill-version binding in every manifest is **partial**. A study branch ass
 - [Chapter 21 — Models, routing, and capability selection](../03-build/21-models-and-capability-selection.md)
 - [Chapter 23 — Agent and loop engineering](../03-build/23-agent-and-loop-engineering.md)
 - [Chapter 33 — Security](../04-prove/33-security.md)
+- **Practice this stage:** [Review capability and authority boundaries in Architecture](https://fdlc.ai/architecture#capability)
