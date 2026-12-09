@@ -41,9 +41,13 @@ const shelf: ShelfRow[] = [
   { letter: "J", slug: "appendix/factory-system-design-playbook", title: "Factory system design playbook", description: "A workload brief, plan checks, routing and scheduling boundaries, recovery drills, evidence validity, and outcome measurement in one practical review.", use: "Before a new workflow takes on real work, or when reviewing an existing factory line." },
   { letter: "K", slug: "appendix/production-reliability-operations-playbook", title: "Production reliability and incident operations", description: "Failure domains, overload control, graceful degradation, incident response, capacity, and evidence-led operational decisions.", use: "Before production admission, capacity changes, or incident reviews." },
   { letter: "L", slug: "appendix/execution-boundaries-and-terminology", title: "Execution boundaries and canonical terminology", description: "The canonical map for Model, Agent, Loop, Harness, Graph, Runtime, Sandbox, Orchestrator, Control Plane, capabilities, and Factory versions.", use: "When architecture discussions use the same word for different responsibilities." },
+  { letter: "M", slug: "appendix/engineering-experience", title: "Build and run your first FDLC software factory", description: "The practical end-to-end lesson: browser Simulator, standalone Node Reference Lab, protected API checks, and qualification report.", use: "When you want to run, break, recover, and verify your first bounded factory." },
+  { letter: "N", slug: "appendix/enterprise-multi-factory-delivery", title: "Enterprise multi-factory software delivery", description: "How shared platform infrastructure, capability catalogs, routing, and composition verification coordinate delivery across multiple factories.", use: "When local pass rates on separate teams stop proving the shared business outcome." },
+  { letter: "O", slug: "appendix/agentic-system-operating-checks", title: "Agentic systems: practical operating checks", description: "Concrete pre-production checks for boundaries, tool arguments, evaluation separation, and failure handling in agent loops.", use: "Before giving an agent loop recurring work on a real repository." },
 ];
 
 export default function ReferencePage() {
+  const shelfSlugs = new Set(shelf.flatMap((row) => [row.slug, ...(row.children?.map((child) => child.slug) ?? [])]));
   return (
     <>
       <SiteHeader />
@@ -51,7 +55,7 @@ export default function ReferencePage() {
         <header className="page-intro shelf-intro">
           <span className="eyebrow">Reference</span>
           <h1>The reference shelf.</h1>
-          <p>Twelve reference groups you reach for while reading, not a sequence to read through. The glossary pins the words; the case studies show the ideas running; the rest tell you how far to trust what you just read.</p>
+          <p>{shelf.length} reference groups you reach for while reading, not a sequence to read through. Use the sequential <Link href={GUIDE_ROUTES.home}>table of contents</Link> to learn in order; use this shelf when you need a specific glossary term, practical lab, playbook, or case study.</p>
         </header>
 
         <aside className="reference-standard"><div><strong>The FDLC Specification</strong><p>The normative model, artifact contracts, and conformance requirements behind this guide.</p></div><a className="button button-secondary" href={fdlcUrl("/specification")}>Read the Specification <span aria-hidden="true">→</span></a></aside>
@@ -75,7 +79,7 @@ export default function ReferencePage() {
             </li>
           ))}
         </ol>
-        <p className="reference-count">{appendices.length} reference documents. Chapters live in the <Link href={GUIDE_ROUTES.home}>table of contents</Link>.</p>
+        <p className="reference-count">{shelfSlugs.size} of {appendices.length} reference documents indexed here. Chapters live in the <Link href={GUIDE_ROUTES.home}>table of contents</Link>.</p>
       </main>
       <SiteFooter />
     </>

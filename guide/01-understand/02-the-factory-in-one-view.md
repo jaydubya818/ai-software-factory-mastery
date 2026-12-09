@@ -9,6 +9,8 @@ infographics: [factory-in-one-line, six-areas]
 
 # 2. The factory in one view
 
+> **Try this concept (5 minutes, browser only):** Follow one recurring dependency upgrade across all four views and eleven durable records in [FDLC in 5 Minutes](https://fdlc.ai/in-5-minutes), or explore the canonical roles and crosswalk on [FDLC Framework](https://fdlc.ai/framework). Use your browser Back button to return here.
+
 An AI software factory is a governed system that turns human intent into validated software outcomes through reusable capabilities and continuously operated loops. Humans define outcomes, standards, exceptions, and consequential decisions. Agents perform bounded work. Deterministic systems preserve state, enforce authority, and assemble evidence.
 
 This guide uses two models throughout:

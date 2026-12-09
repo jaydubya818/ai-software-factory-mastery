@@ -89,6 +89,7 @@ function NavDropdown({ active, id, label, links, href, onNavigate, local = false
     } else if (event.key === "Escape" && open) {
       event.preventDefault();
       setOpen(false);
+      trigger.current?.focus();
     }
   }
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { searchDocuments } from "../lib/search-client.ts";
+import { searchDocuments, suggestSpelling } from "../lib/search-client.ts";
 import { matchingWords, normalizeSearchText, readingMinutes, searchTerms } from "../lib/text.ts";
 
 const index = JSON.parse(await readFile(new URL("../public/guide/search-index.json", import.meta.url), "utf8"));
@@ -38,4 +38,25 @@ test("ordinary questions prefer definitions and matching respects word boundarie
   const text = "The café and the cafeteria.";
   const marked = matchingWords(text, searchTerms("the cafe")).map(({start, end}) => text.slice(start, end));
   assert.deepEqual(marked, ["café"]);
+});
+
+test("WP-03: newcomer questions rank the practical lesson, approval governance, and MCP permissions accurately", () => {
+  const firstFactory = searchDocuments(index, "how do I run my first factory", 3);
+  assert.equal(firstFactory[0]?.document.slug, "appendix/engineering-experience");
+
+  const approveRelease = searchDocuments(index, "who can approve release", 5);
+  assert.equal(approveRelease[0]?.document.slug, "02-design/07-governance-policy-and-risk-proportional-approval");
+  assert.ok(approveRelease.some((item) => item.document.slug === "02-design/05-authoritative-records"));
+
+  const mcpPermissions = searchDocuments(index, "MCP permissions", 5);
+  assert.equal(mcpPermissions[0]?.document.slug, "03-build/18-agent-architecture");
+});
+
+test("WP-03: zero-result typos suggest canonical corrections without rewriting unrelated nonsense", () => {
+  assert.equal(searchDocuments(index, "factroy").length, 0);
+  assert.equal(suggestSpelling(index, "factroy"), "factory");
+  assert.equal(suggestSpelling(index, "factry versin"), "factory version");
+  assert.equal(suggestSpelling(index, "verifcation"), "verification");
+  assert.equal(searchDocuments(index, "xxyyzzqq").length, 0);
+  assert.equal(suggestSpelling(index, "xxyyzzqq"), null);
 });

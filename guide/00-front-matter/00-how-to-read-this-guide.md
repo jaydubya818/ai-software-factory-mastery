@@ -29,7 +29,7 @@ Start with [chapter 38’s ownership model](../05-operate/38-enterprise-adoption
 
 ## Experience, build and verify a factory
 
-Follow **Learn → Design → Build → Run → Verify → Improve** in the [practical engineering tutorial](../appendix/engineering-experience.md). Start with the account-free deterministic browser demo, then run the existing dependency-free Reference Lab, inspect real failed and passing evidence, and replace the producer with your preferred stack. The tutorial also offers an optional source-checked Mission Control path, portable contract examples, a qualification report and a concise engineering playbook.
+Follow **Learn → Design → Build → Run → Verify → Improve** in the [practical engineering tutorial](../appendix/engineering-experience.md). Start in your browser with [FDLC in 5 Minutes](https://fdlc.ai/in-5-minutes) and the account-free [Factory Simulator](https://fdlc.ai/simulator), draft a bounded line in [Define a factory line](https://fdlc.ai/start), then run the dependency-free [Reference Lab](https://fdlc.ai/lab) to inspect real failed and passing evidence and replace the producer with your preferred stack. The tutorial also offers an optional source-checked Mission Control path, portable contract examples, a qualification report and a concise engineering playbook.
 
 FDLC defines the engineering discipline, not the technology stack. Choose your own agents, harnesses, models, tools, orchestration and infrastructure. Mission Control is an optional reference implementation of selected control-plane concepts; it is never a prerequisite. This six-step learning path does not change the lifecycle models below. Compatibility and qualification require evidence for the exact implementation.
 

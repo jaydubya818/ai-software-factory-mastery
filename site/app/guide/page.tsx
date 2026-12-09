@@ -35,7 +35,7 @@ export default function GuidePage() {
           </div>
         </header>
 
-        <section className="guide-orientation" aria-labelledby="engineering-journey-title"><div><span className="section-kicker">Practical engineering experience</span><h2 id="engineering-journey-title">Learn → Design → Build → Run → Verify → Improve</h2><p>FDLC defines the engineering discipline, not the technology stack. Use your preferred implementation; Mission Control is optional. Start with a bounded API repair, inspect failed and passing evidence, then qualify your next Factory Version.</p><div className="hero-actions"><Link className="button button-primary" href={guideContentPath("appendix/engineering-experience")}>Build and run your first factory</Link><a className="button button-secondary" href={fdlcUrl("/simulator")}>Experience the browser demo</a></div></div></section>
+        <section className="guide-orientation" aria-labelledby="engineering-journey-title"><div><span className="section-kicker">Practical engineering experience</span><h2 id="engineering-journey-title">Learn → Design → Build → Run → Verify → Improve</h2><p>FDLC defines the engineering discipline, not the technology stack. Use your preferred implementation; Mission Control is optional. Start with a bounded API repair, inspect failed and passing evidence, then qualify your next Factory Version.</p><div className="hero-actions"><Link className="button button-primary" href={guideContentPath("appendix/engineering-experience")}>Build and run your first factory</Link><a className="button button-secondary" href={fdlcUrl("/simulator")}>Experience the browser demo</a><a className="button button-secondary" href={fdlcUrl("/lab")}>Open Reference Lab</a></div></div></section>
 
         <section id="chapters" className="guide-orientation" aria-labelledby="guide-orientation-title">
           <div><span className="section-kicker">Browse by part</span><h2 id="guide-orientation-title">Find the chapter you need.</h2><p>Six parts take you from understanding the factory to operating and improving it. Choose one to jump to its chapters.</p></div>
@@ -121,8 +121,8 @@ export default function GuidePage() {
 
           <section className="guide-part toc-part" id="appendices">
             <header>
-              <span>A–F</span>
-              <div><small>Appendices</small><h2>Reference, not sequence</h2><p>Glossary, Mission Control case studies, research canon, coverage and maturity, changelog, reviewer guide, and architecture communication.</p></div>
+              <span>A–O</span>
+              <div><small>Appendices</small><h2>Reference, not sequence</h2><p>Glossary, Mission Control case studies, research canon, coverage and maturity, architecture, principles, playbooks, execution boundaries, practical engineering lab, enterprise delivery, and operating checks.</p></div>
               <Link href={GUIDE_ROUTES.topics}>Open the reference shelf →</Link>
             </header>
             <div className="toc-appendix-groups">

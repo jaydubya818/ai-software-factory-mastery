@@ -9,6 +9,8 @@ infographics: [policy-decision-flow, risk-tier-review, risk-proportional-autonom
 
 # 7. Governance, policy, and risk-proportional approval
 
+> **Try this concept (5 minutes, browser only):** Open the [Factory Simulator](https://fdlc.ai/simulator), click **Try a release decision**, and see why passing independent checks still stop at a human release gate (`WAIT`). Nothing is deployed; use your browser Back button to return here.
+
 An agent can have the technical ability to push a commit, call an API, or trigger a deployment without having the organizational right to do so. That gap is where governance lives. This chapter explains how a factory turns human intent into bounded machine authority: how policy decides what may run, how approval depth follows risk instead of habit, who owns which decision, how disagreement and exceptions are handled, and how authority is pulled back when a running workflow becomes unsafe. After reading it you should be able to draw the path from a Mission to an externally executed deployment and show that no step on it can silently become authorization.
 
 ## The problem
