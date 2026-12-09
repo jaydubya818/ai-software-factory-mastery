@@ -645,6 +645,15 @@ h1 {
 .markdown-body .code-block pre { margin: 0; border-radius: 0; }
 .code-copy-error { margin: 0 !important; padding: 10px 16px; color: #ffe5b1; font-family: var(--font-geist-sans), sans-serif; font-size: 13px; }
 .glossary-entry { scroll-margin-top: 128px; padding-top: 8px; }
+.glossary-filter { margin: 20px 0 28px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); display: grid; gap: 16px; }
+.glossary-core-terms > span { display: block; margin-bottom: 10px; color: var(--green); font-family: var(--mono); font-size: var(--text-label); text-transform: uppercase; letter-spacing: .06em; }
+.glossary-core-terms > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.glossary-core-terms a { min-height: 36px; padding: 6px 12px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.glossary-core-terms a:hover, .glossary-core-terms a:focus-visible { border-color: var(--green); background: var(--sage); color: var(--green); }
+.glossary-filter-controls label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.glossary-filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.glossary-filter-row input { flex: 1 1 240px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--paper); color: var(--ink); font: 14px/1.4 var(--sans); }
+.glossary-filter-status { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 .glossary-entry:target { margin-inline: -14px; padding-inline: 14px; border-left: 3px solid var(--amber); background: color-mix(in srgb, var(--sage) 72%, transparent); }
 .mermaid-diagram:empty { min-height: 180px; background: linear-gradient(90deg, #eef0ec 25%, #f7f7f3 50%, #eef0ec 75%); background-size: 200% 100%; animation: diagram-loading 1.5s infinite linear; }
 @keyframes diagram-loading { to { background-position: -200% 0; } }
