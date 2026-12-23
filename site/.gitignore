@@ -57,3 +57,4 @@ public/infographics/
 /public/guide/search-index.json
 /public/guide/sitemap.xml
 /public/guide/robots.txt
+!.env.example
