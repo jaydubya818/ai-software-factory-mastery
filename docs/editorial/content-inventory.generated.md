@@ -774,18 +774,18 @@ Headings:
 - H2 — How it works — `#how-it-works`
 - H3 — Twelve disciplines, one system — `#twelve-disciplines-one-system`
 - H3 — The layers, one at a time — `#the-layers-one-at-a-time`
-- H3 — 1. Business Understanding — [Chapter 6](../02-design/06-intent-and-specification-engineering.md) — `#1-business-understanding-chapter-6-02-design-06-intent-and-specification-engineering-md`
-- H3 — 2. Data Understanding — [Chapter 19](./19-data-knowledge-and-semantic-engineering.md) — `#2-data-understanding-chapter-19-19-data-knowledge-and-semantic-engineering-md`
-- H3 — 3. Knowledge Engineering — [Chapter 19](./19-data-knowledge-and-semantic-engineering.md) — `#3-knowledge-engineering-chapter-19-19-data-knowledge-and-semantic-engineering-md`
-- H3 — 4. Model Engineering — [Chapter 21](./21-models-and-capability-selection.md) — `#4-model-engineering-chapter-21-21-models-and-capability-selection-md`
-- H3 — 5. Context Engineering — [Chapter 19](./19-data-knowledge-and-semantic-engineering.md) — `#5-context-engineering-chapter-19-19-data-knowledge-and-semantic-engineering-md`
-- H3 — 6. Semantic Engineering — [Chapter 19](./19-data-knowledge-and-semantic-engineering.md) — `#6-semantic-engineering-chapter-19-19-data-knowledge-and-semantic-engineering-md`
-- H3 — 7. Agent Engineering — [Chapter 18](./18-agent-architecture.md) and [Chapter 23](./23-agent-and-loop-engineering.md) — `#7-agent-engineering-chapter-18-18-agent-architecture-md-and-chapter-23-23-agent-and-loop-engineering-md`
-- H3 — 8. Loop Engineering — [Chapter 23](./23-agent-and-loop-engineering.md) — `#8-loop-engineering-chapter-23-23-agent-and-loop-engineering-md`
-- H3 — 9. Evaluation Engineering — [Chapter 29](../04-prove/29-evaluation-engineering.md) — `#9-evaluation-engineering-chapter-29-04-prove-29-evaluation-engineering-md`
-- H3 — 10. Harness Engineering — [Chapter 15](./15-coding-harnesses-and-agent-protocols.md) — `#10-harness-engineering-chapter-15-15-coding-harnesses-and-agent-protocols-md`
-- H3 — 11. Infrastructure Engineering — [Chapter 14](./14-durable-execution.md) and [Chapter 17](./17-development-environments-sandboxes-and-compute.md) — `#11-infrastructure-engineering-chapter-14-14-durable-execution-md-and-chapter-17-17-development-environments-sandboxes-and-compute-md`
-- H3 — 12. Continual Learning — [Chapter 40](../06-improve/40-governed-learning.md) — `#12-continual-learning-chapter-40-06-improve-40-governed-learning-md`
+- H3 — 1. Business Understanding — [Chapter 6](../../guide/02-design/06-intent-and-specification-engineering.md) — `#1-business-understanding-chapter-6-02-design-06-intent-and-specification-engineering-md`
+- H3 — 2. Data Understanding — [Chapter 19](../../guide/03-build/19-data-knowledge-and-semantic-engineering.md) — `#2-data-understanding-chapter-19-19-data-knowledge-and-semantic-engineering-md`
+- H3 — 3. Knowledge Engineering — [Chapter 19](../../guide/03-build/19-data-knowledge-and-semantic-engineering.md) — `#3-knowledge-engineering-chapter-19-19-data-knowledge-and-semantic-engineering-md`
+- H3 — 4. Model Engineering — [Chapter 21](../../guide/03-build/21-models-and-capability-selection.md) — `#4-model-engineering-chapter-21-21-models-and-capability-selection-md`
+- H3 — 5. Context Engineering — [Chapter 19](../../guide/03-build/19-data-knowledge-and-semantic-engineering.md) — `#5-context-engineering-chapter-19-19-data-knowledge-and-semantic-engineering-md`
+- H3 — 6. Semantic Engineering — [Chapter 19](../../guide/03-build/19-data-knowledge-and-semantic-engineering.md) — `#6-semantic-engineering-chapter-19-19-data-knowledge-and-semantic-engineering-md`
+- H3 — 7. Agent Engineering — [Chapter 18](../../guide/03-build/18-agent-architecture.md) and [Chapter 23](../../guide/03-build/23-agent-and-loop-engineering.md) — `#7-agent-engineering-chapter-18-18-agent-architecture-md-and-chapter-23-23-agent-and-loop-engineering-md`
+- H3 — 8. Loop Engineering — [Chapter 23](../../guide/03-build/23-agent-and-loop-engineering.md) — `#8-loop-engineering-chapter-23-23-agent-and-loop-engineering-md`
+- H3 — 9. Evaluation Engineering — [Chapter 29](../../guide/04-prove/29-evaluation-engineering.md) — `#9-evaluation-engineering-chapter-29-04-prove-29-evaluation-engineering-md`
+- H3 — 10. Harness Engineering — [Chapter 15](../../guide/03-build/15-coding-harnesses-and-agent-protocols.md) — `#10-harness-engineering-chapter-15-15-coding-harnesses-and-agent-protocols-md`
+- H3 — 11. Infrastructure Engineering — [Chapter 14](../../guide/03-build/14-durable-execution.md) and [Chapter 17](../../guide/03-build/17-development-environments-sandboxes-and-compute.md) — `#11-infrastructure-engineering-chapter-14-14-durable-execution-md-and-chapter-17-17-development-environments-sandboxes-and-compute-md`
+- H3 — 12. Continual Learning — [Chapter 40](../../guide/06-improve/40-governed-learning.md) — `#12-continual-learning-chapter-40-06-improve-40-governed-learning-md`
 - H3 — How the disciplines hand off work — `#how-the-disciplines-hand-off-work`
 - H3 — Six contracts per layer — `#six-contracts-per-layer`
 - H3 — The operating loop — `#the-operating-loop`
